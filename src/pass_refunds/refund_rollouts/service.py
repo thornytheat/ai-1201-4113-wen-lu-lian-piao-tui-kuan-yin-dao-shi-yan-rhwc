@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from ..contracts import Rejected, decode, encode, identifier, integer, object_value
 from .contracts import PassRefundRouteAmendment, refund_fingerprint
 from .index_storage import Connections, drop_record, copy_refund_index, open_refund_release, replace_record, refund_policy_at, tip
+from .term_rulings import term_rulings
 
 
 @dataclass(frozen=True)
@@ -24,6 +25,9 @@ class PassRefundRouteTraffic:
         self.db.execute('INSERT INTO experiment_latches VALUES (?,?) '
                         'ON CONFLICT(experiment) DO UPDATE SET tripped_at=MIN(tripped_at,excluded.tripped_at)',
                         (experiment, refund_as_of))
+
+    def term_rulings(self, queried_terms, requested_area, observed_revision):
+        return term_rulings(self.db, queried_terms, requested_area, observed_revision)
 
 
 def check_refund_base(expected_refund_version, current_refund):

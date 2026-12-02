@@ -3,9 +3,18 @@ from hashlib import sha256
 from ..contracts import encode
 from .contracts import RefundGuidanceCounts, FALLBACK, READY, SUBJECT_FIELD, verify_refund_items
 from .receipt import refund_release_consistency, format_refund_guidance, plan_service_report, document_refund_evidence, handoff_note, reconcile_reasons
+from ..refund_rollouts.term_rulings import OUT_OF_AREA, WITHDRAWN
 
 
-def write_refund_guidance(refund_edition, refund_query, refund_options, screened, refund_context, refund_selection):
+def ruling_reasons(term_rulings):
+    reasons = {}
+    for ruling in term_rulings:
+        if ruling['ruling'] in (WITHDRAWN, OUT_OF_AREA):
+            reasons[ruling['ruling']] = reasons.get(ruling['ruling'], 0) + 1
+    return reasons
+
+
+def write_refund_guidance(refund_edition, refund_query, refund_options, screened, refund_context, refund_selection, term_rulings=()):
     refund_docket = format_refund_guidance(refund_selection, refund_query, refund_edition)
     verify_refund_items(refund_docket.items, SUBJECT_FIELD)
     document_refund_evidence(refund_docket.items, refund_selection.found)
@@ -15,7 +24,9 @@ def write_refund_guidance(refund_edition, refund_query, refund_options, screened
                 'release': refund_edition.refund_edition_id, 'live_release': refund_edition.refund_head_version, 'at': refund_query.refund_case_need.refund_as_of,
                 'request_id': refund_query.refund_case_need.refund_token, 'matched_terms': list(refund_query.refund_terms), 'rewrites': list(refund_query.refund_changes),
                 'refund_processing_counts': refund_counts.as_dict(), 'reasons': reconcile_reasons(refund_options, screened, refund_context, refund_selection),
-                'notes': list(refund_selection.notes)} | refund_docket.extra | plan_service_report(refund_docket, refund_selection, refund_query, refund_edition)
+                'notes': list(refund_selection.notes), 'term_rulings': list(term_rulings)} | refund_docket.extra | plan_service_report(refund_docket, refund_selection, refund_query, refund_edition)
+    for reason, count in ruling_reasons(term_rulings).items():
+        refund_response['reasons'][reason] = refund_response['reasons'].get(reason, 0) + count
     if refund_query.write_refund_guidance:
         refund_response['notes'].append(refund_query.write_refund_guidance)
     if not refund_docket.items and not refund_response['reasons'] and not refund_query.write_refund_guidance:

@@ -41,7 +41,8 @@ class PassRefundRouteDesk:
                 refund_eligible_pool = replace(refund_eligible_pool, refund_rejections=refund_eligible_pool.refund_rejections | refund_exclusions)
             contextual = context_for_pass_refund_routes(refund_eligible_pool.refund_eligible, refund_query, refund_edition, traffic)
             selected = order_refund_matches(contextual, refund_query, refund_edition.refund_rules)
-            return write_refund_guidance(refund_edition, refund_query, pool, refund_eligible_pool, contextual, selected)
+            rulings = traffic.term_rulings(refund_query.refund_terms, refund_query.refund_area, refund_edition.refund_edition_id)
+            return write_refund_guidance(refund_edition, refund_query, pool, refund_eligible_pool, contextual, selected, rulings)
 
         return self.refund_registry.decide(refund_case_need, refund_request_body, evaluate_refund)
 
