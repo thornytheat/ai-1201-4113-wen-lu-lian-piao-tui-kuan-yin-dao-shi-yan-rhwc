@@ -1,0 +1,579 @@
+{
+  "demo_roles": [
+    "public"
+  ],
+  "expected": {
+    "degraded": "refund-agent",
+    "normal": "refund-routed",
+    "recovered": "refund-routed"
+  },
+  "incident": {
+    "base": 1,
+    "operation_id": "feed-incident",
+    "remove": [],
+    "upsert": [
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 11.0,
+        "channel": "refund-assisted",
+        "cohort_denies": [],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 200.0,
+        "default_walk_m": 145,
+        "experiment_safe": true,
+        "group_supported": true,
+        "id": "refund-assisted",
+        "location": [
+          125,
+          35
+        ],
+        "manual_path": "field-log",
+        "maximum_booking_age": 7776000,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "central-series",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-1",
+        "plan_service_updated_at": 1796099930,
+        "redemption_statuses": [
+          "unredeemed",
+          "part-used",
+          "disputed",
+          "completed"
+        ],
+        "refund_caption": "Heritage Pass · 坐席退款入口",
+        "refund_service_pct": 90.0,
+        "refund_state": "paused",
+        "refund_ticket_class": "pass_refunds-office",
+        "sale_window_days": 60.0,
+        "steps": 2,
+        "target": "/refund/refund-assisted",
+        "variant": "control"
+      },
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 19.45,
+        "channel": "fast-refund",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 690.0,
+        "default_walk_m": 255,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "fast-refund",
+        "location": [
+          195,
+          65
+        ],
+        "manual_path": "publisher-register",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "central-series",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-1",
+        "plan_service_updated_at": 1796099890,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 简版退款引导",
+        "refund_service_pct": 90.5,
+        "refund_state": "paused",
+        "refund_ticket_class": "pass_refunds-satellite",
+        "sale_window_days": 75.25,
+        "steps": 3,
+        "target": "/refund/fast-refund",
+        "variant": "guided"
+      },
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 27.9,
+        "channel": "keep-traveler",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 1180.0,
+        "default_walk_m": 365,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "keep-traveler",
+        "location": [
+          265,
+          95
+        ],
+        "manual_path": "field-log",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "keep-traveler",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-2",
+        "plan_service_updated_at": 1796099850,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 联票会员接续",
+        "refund_service_pct": 91.0,
+        "refund_state": "paused",
+        "refund_ticket_class": "pass_refunds-office",
+        "sale_window_days": 90.5,
+        "steps": 4,
+        "target": "/refund/keep-traveler",
+        "variant": "continuity"
+      },
+      {
+        "area": "single",
+        "assistance_wait_minutes": 36.35,
+        "channel": "single-support",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 1670.0,
+        "default_walk_m": 475,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "single-support",
+        "location": [
+          335,
+          125
+        ],
+        "manual_path": "publisher-register",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "single-support",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-2",
+        "plan_service_updated_at": 1796099810,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 单票常规售后",
+        "refund_service_pct": 91.5,
+        "refund_state": "paused",
+        "refund_ticket_class": "pass_refunds-satellite",
+        "sale_window_days": 105.75,
+        "steps": 5,
+        "target": "/refund/single-support",
+        "variant": "control"
+      },
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 44.8,
+        "channel": "duplicate-path",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 2160.0,
+        "default_walk_m": 585,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "duplicate-path",
+        "location": [
+          405,
+          155
+        ],
+        "manual_path": "field-log",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "duplicate-path",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-3",
+        "plan_service_updated_at": 1796099770,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 旧活动入口",
+        "refund_service_pct": 92.0,
+        "refund_state": "paused",
+        "refund_ticket_class": "pass_refunds-office",
+        "sale_window_days": 121.0,
+        "steps": 6,
+        "target": "/refund/duplicate-path",
+        "variant": "guided"
+      }
+    ]
+  },
+  "initial": {
+    "base": 0,
+    "operation_id": "initial-catalog",
+    "settings": {
+      "breaker_chi_square": 4.5,
+      "breaker_min_events": 12,
+      "continue_handoff_directory": {
+        "default": {
+          "action": "Review the held records before proceeding.",
+          "team": "Refund Desk"
+        }
+      },
+      "experiment_epoch": 1,
+      "experiments": {
+        "layer": "pass-post-purchase",
+        "ranges": [
+          {
+            "challenger": "guided",
+            "end": 4800,
+            "key": "guided-layout",
+            "share": "0.50",
+            "start": 0
+          },
+          {
+            "challenger": "continuity",
+            "end": 9500,
+            "key": "continuity-layout",
+            "share": "0.40",
+            "start": 4800
+          }
+        ]
+      },
+      "exposure_window": 1800,
+      "minimum_coverage": 0.5,
+      "plan_service_sources": [
+        "field-log",
+        "publisher-register"
+      ],
+      "plan_service_stations": [
+        "pass_refunds-office",
+        "pass_refunds-satellite"
+      ],
+      "product_coverage": [
+        "bundle",
+        "single"
+      ],
+      "product_default": "bundle",
+      "recall_limit": 100,
+      "refund_case_need_aliases": {
+        "city museums": "heritage pass",
+        "culture ticket": "heritage pass",
+        "museum pass": "heritage pass"
+      }
+    },
+    "upsert": [
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 11.0,
+        "channel": "refund-assisted",
+        "cohort_denies": [],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 200.0,
+        "default_walk_m": 145,
+        "experiment_safe": true,
+        "group_supported": true,
+        "id": "refund-assisted",
+        "location": [
+          125,
+          35
+        ],
+        "manual_path": "field-log",
+        "maximum_booking_age": 7776000,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "central-series",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-1",
+        "plan_service_updated_at": 1796099930,
+        "redemption_statuses": [
+          "unredeemed",
+          "part-used",
+          "disputed",
+          "completed"
+        ],
+        "refund_caption": "Heritage Pass · 坐席退款入口",
+        "refund_service_pct": 90.0,
+        "refund_state": "open",
+        "refund_ticket_class": "pass_refunds-office",
+        "sale_window_days": 60.0,
+        "steps": 2,
+        "target": "/refund/refund-assisted",
+        "variant": "control"
+      },
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 19.45,
+        "channel": "fast-refund",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 690.0,
+        "default_walk_m": 255,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "fast-refund",
+        "location": [
+          195,
+          65
+        ],
+        "manual_path": "publisher-register",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "central-series",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-1",
+        "plan_service_updated_at": 1796099890,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 简版退款引导",
+        "refund_service_pct": 90.5,
+        "refund_state": "open",
+        "refund_ticket_class": "pass_refunds-satellite",
+        "sale_window_days": 75.25,
+        "steps": 3,
+        "target": "/refund/fast-refund",
+        "variant": "guided"
+      },
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 27.9,
+        "channel": "keep-traveler",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 1180.0,
+        "default_walk_m": 365,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "keep-traveler",
+        "location": [
+          265,
+          95
+        ],
+        "manual_path": "field-log",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "keep-traveler",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-2",
+        "plan_service_updated_at": 1796099850,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 联票会员接续",
+        "refund_service_pct": 91.0,
+        "refund_state": "open",
+        "refund_ticket_class": "pass_refunds-office",
+        "sale_window_days": 90.5,
+        "steps": 4,
+        "target": "/refund/keep-traveler",
+        "variant": "continuity"
+      },
+      {
+        "area": "single",
+        "assistance_wait_minutes": 36.35,
+        "channel": "single-support",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 1670.0,
+        "default_walk_m": 475,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "single-support",
+        "location": [
+          335,
+          125
+        ],
+        "manual_path": "publisher-register",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "single-support",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-2",
+        "plan_service_updated_at": 1796099810,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 单票常规售后",
+        "refund_service_pct": 91.5,
+        "refund_state": "open",
+        "refund_ticket_class": "pass_refunds-satellite",
+        "sale_window_days": 105.75,
+        "steps": 5,
+        "target": "/refund/single-support",
+        "variant": "control"
+      },
+      {
+        "area": "bundle",
+        "assistance_wait_minutes": 44.8,
+        "channel": "duplicate-path",
+        "cohort_denies": [
+          "protected"
+        ],
+        "cohorts": [
+          "general",
+          "priority"
+        ],
+        "customer_segment_size": 2160.0,
+        "default_walk_m": 585,
+        "experiment_safe": true,
+        "group_supported": false,
+        "id": "duplicate-path",
+        "location": [
+          405,
+          155
+        ],
+        "manual_path": "field-log",
+        "maximum_booking_age": 1209600,
+        "pass_refund_route_facets": [
+          "heritage pass",
+          "accessible",
+          "walk-up"
+        ],
+        "pass_refund_route_group": "duplicate-path",
+        "pass_refund_route_live_from": 1796013600,
+        "pass_refund_route_live_until": 1796121600,
+        "pass_refund_route_publisher": "operations",
+        "pass_refund_route_terms": [
+          "heritage pass",
+          "museum pass"
+        ],
+        "plan_service_batch": "readings-3",
+        "plan_service_updated_at": 1796099770,
+        "redemption_statuses": [
+          "unredeemed"
+        ],
+        "refund_caption": "Heritage Pass · 旧活动入口",
+        "refund_service_pct": 92.0,
+        "refund_state": "withdrawn",
+        "refund_ticket_class": "pass_refunds-office",
+        "sale_window_days": 121.0,
+        "steps": 6,
+        "target": "/refund/duplicate-path",
+        "variant": "guided"
+      }
+    ]
+  },
+  "request": {
+    "at": 1796100000,
+    "limit": 6,
+    "options": {
+      "origin": [
+        90,
+        20
+      ],
+      "product": "bundle",
+      "visitor": "walkthrough-customer"
+    },
+    "query": "museum pass"
+  }
+}
